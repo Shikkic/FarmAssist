@@ -1,0 +1,22 @@
+plugins { id 'java' }
+group = 'farmassist'
+repositories {
+    maven { url = 'https://repo.runelite.net'; content { includeGroupByRegex('net[.]runelite.*') } }
+    mavenCentral()
+}
+dependencies {
+    implementation project(':planner')
+    compileOnly 'net.runelite:client:1.13.10'
+    testImplementation 'net.runelite:client:1.13.10'
+    testImplementation 'net.runelite:jshell:1.13.10'
+    testImplementation 'junit:junit:4.13.2'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 11; options.encoding = 'UTF-8' }
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'farmassist.FarmAssistClient'
+    systemProperty 'farmassist.preview', 'true'
+}
+
+tasks.named('run') { enableAssertions = true }
+
