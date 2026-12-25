@@ -1,0 +1,5 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+dependencies { testImplementation 'junit:junit:4.13.2' }
+tasks.withType(JavaCompile).configureEach { options.release = 11 }
+jar { manifest { attributes 'Main-Class': 'farmassist.Planner' } }
