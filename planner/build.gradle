@@ -3,3 +3,10 @@ repositories { mavenCentral() }
 dependencies { testImplementation 'junit:junit:4.13.2' }
 tasks.withType(JavaCompile).configureEach { options.release = 11 }
 jar { manifest { attributes 'Main-Class': 'farmassist.Planner' } }
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xlint:all,-options,-processing', '-Werror'])
+}
+test {
+    testLogging { events 'passed', 'skipped', 'failed' }
+}
