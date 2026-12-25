@@ -1,0 +1,2 @@
+rootProject.name = 'farmassist'
+include 'planner'
